@@ -7,8 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: omegia-build-${{ github.ref }}
   cancel-in-progress: true
@@ -20,12 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
       - uses: actions/upload-artifact@v4
         with:
           name: omegia-web-dist
@@ -62,13 +56,3 @@ jobs:
           name: OMEGIA-Android-APK
           path: dist/OMEGIA.apk
           if-no-files-found: error
-  deploy-pages:
-    if: github.ref == 'refs/heads/main'
-    needs: web
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
