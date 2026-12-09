@@ -1,0 +1,13 @@
+{
+  "short_name": "OMEGIA",
+  "name": "OMEGIA",
+  "icons": [
+    { "src": "omega.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" }
+  ],
+  "start_url": ".",
+  "background_color": "#020617",
+  "theme_color": "#171326",
+  "display": "standalone",
+  "orientation": "portrait",
+  "description": "Réseau social et messagerie OMEGIA"
+}

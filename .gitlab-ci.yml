@@ -3,34 +3,36 @@ stages:
   - deploy
   - build
 
-# Vérifie la syntaxe JavaScript sur toutes les branches, y compris les branches de travail.
-javascript-syntax:
+# Compile l'application React (Vite) sur toutes les branches : c'est le contrôle principal avant fusion.
+web-build:
   stage: validate
   image: node:22-alpine
   script:
-    - node --check app.js
-    - node --check social.js
-    - node --check features.js
-    - node --check update.js
-    - node --check sw.js
+    - npm install --no-audit --no-fund
+    - npm run build
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 week
   rules:
     - if: '$CI_COMMIT_BRANCH'
 
 pages:
   stage: deploy
+  needs: ['web-build']
   script:
     - mkdir -p public
-    - cp index.html app.js social.js features.js styles.css manifest.webmanifest sw.js update.js version.json public/
-    - if [ -d assets ]; then cp -r assets public/assets; fi
+    - cp -r dist/. public/
   artifacts:
     paths:
       - public
-  only:
-    - main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 android-apk:
   stage: build
   image: mingc/android-build-box:latest
+  needs: ['web-build']
   script:
     - npm install --include=dev --no-audit --no-fund
     - npm run build:android
@@ -39,11 +41,9 @@ android-apk:
     - mkdir -p ../dist
     - cp app/build/outputs/apk/debug/app-debug.apk ../dist/OMEGIA.apk
   artifacts:
-    name: "OMEGIA-Android"
+    name: 'OMEGIA-Android'
     paths:
       - dist/OMEGIA.apk
     expire_in: 30 days
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH =~ /^fix\/apk-.*$/'
-      when: manual
-      allow_failure: true
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH =~ /^fix\/apk-.*$/ || $CI_COMMIT_BRANCH == "feat/omegia-languages-eye-widget-icons"'
