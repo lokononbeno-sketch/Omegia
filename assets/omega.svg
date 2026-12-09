@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e5af0"/><stop offset="1" stop-color="#4c19b8"/></linearGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#fff4a8"/><stop offset="0.28" stop-color="#dca83d"/><stop offset="0.58" stop-color="#ffdf72"/><stop offset="1" stop-color="#b87518"/></linearGradient>
-  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4"/><feOffset dy="1.5"/><feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect width="128" height="128" rx="29" fill="#24124d"/>
-<rect x="5" y="5" width="118" height="118" rx="25" fill="url(#bg)"/>
-<path d="M1249 184H1583V309H1720V0H987V193Q1143 225 1223 377Q1303 529 1303 795Q1303 1090 1203 1245Q1103 1399 911 1399Q719 1399 620 1245Q520 1090 520 793Q520 532 601 379Q682 225 836 193V0H102V309H238V184H573Q336 276 214 437Q92 597 92 817Q92 1133 317 1327Q541 1520 911 1520Q1281 1520 1506 1327Q1731 1133 1731 817Q1731 597 1609 437Q1487 276 1249 184Z" transform="translate(19 105) scale(0.055 -0.055)" fill="url(#gold)" stroke="#ffe89a" stroke-width="13" stroke-linejoin="round" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#211047"/><stop offset=".55" stop-color="#090d24"/><stop offset="1" stop-color="#32105b"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#c9c8e6"/><stop offset=".72" stop-color="#817aa9"/><stop offset="1" stop-color="#f2edff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="246" r="204" fill="url(#glow)"/>
+  <path d="M106 178h300l-25 45H131z" fill="#a78bfa" opacity=".24"/>
+  <path d="M132 151h248l-22 44H154z" fill="url(#metal)" opacity=".94"/>
+  <path d="M157 188h198v176c0 25-18 45-43 45h-112c-25 0-43-20-43-45z" fill="none" stroke="url(#metal)" stroke-width="27" stroke-linejoin="round"/>
+  <path d="M180 254c40-47 112-47 152 0-40 47-112 47-152 0z" fill="#080b1d" stroke="#b9a5ff" stroke-width="8"/>
+  <ellipse cx="256" cy="254" rx="29" ry="31" fill="#9b5de5"/>
+  <ellipse cx="256" cy="254" rx="13" ry="20" fill="#f5f3ff"/>
+  <circle cx="266" cy="242" r="7" fill="#fff"/>
+  <path d="M192 395h128" stroke="#d8d2ff" stroke-width="12" stroke-linecap="round" opacity=".9"/>
 </svg>

@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@keyframes omFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: omFadeIn .25s ease both; }
+@keyframes omSpin { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: omSpin 12s linear infinite; }
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+@theme {
+  --color-nebula-midnight: #100D1B;
+  --color-nebula-royal: #7138C8;
+  --color-nebula-cyan: #18D8E8;
+  --color-nebula-blue: #397BFF;
+  --color-nebula-gold: #E9BD69;
+  --color-nebula-pink: #E65BB8;
+  --color-nebula-silver: #C9D1E2;
+  --color-nebula-cloud: #F5F3FA;
+}
+@keyframes omGlow { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+.omega-glow { animation: omGlow 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .omega-glow { animation: none; } }
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: #020617; -webkit-tap-highlight-color: transparent; }
+
+/* Mode clair (bêta) : surcharge les couleurs sombres, sauf dans les zones .om-dark (Réels, statuts) et la discussion foncée. */
+html.om-light body { background: #f1f5f9; color: #0f172a; }
+html.om-light {
+  & :is(.bg-slate-950, .bg-\[\#020617\]):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { background-color: #f1f5f9; }
+  & :is(.bg-slate-900, .bg-slate-900\/50, .bg-slate-900\/60, .bg-slate-900\/80, .bg-slate-900\/90, .bg-slate-900\/95, .bg-\[\#111b21\]):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { background-color: #ffffff; }
+  & :is(.bg-slate-800, .bg-slate-800\/60, .bg-slate-800\/50, .bg-\[\#1f2c34\]):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { background-color: #e2e8f0; }
+  & :is(.bg-slate-700):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { background-color: #cbd5e1; }
+  & :is(.border-slate-800, .border-slate-700, .border-white\/5, .border-white\/10):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { border-color: #cbd5e1; }
+  & .divide-slate-800 > *:not(.om-dark *) { border-color: #cbd5e1; }
+  & :is(.text-white, .text-slate-100):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a'], [class*='bg-gradient'], [class*='bg-gradient'] *, [class*='bg-purple'], [class*='bg-emerald'], [class*='bg-rose'], [class*='bg-indigo'], [class*='bg-red'], [class*='bg-cyan'], [class*='bg-[#25d366]'], [class*='bg-white']) { color: #0f172a; }
+  & :is(.text-slate-200, .text-slate-300):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { color: #334155; }
+  & :is(.text-slate-400):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { color: #475569; }
+  & :is(.text-slate-500):not(.om-dark *, .om-dark, [class*='0b141a'] *, [class*='0b141a']) { color: #64748b; }
+  & input:not(.om-dark *), & textarea:not(.om-dark *), & select:not(.om-dark *) { color-scheme: light; }
+}

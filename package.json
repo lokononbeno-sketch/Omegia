@@ -1,18 +1,34 @@
 {
-  "name": "omegia-android",
-  "version": "1.0.4",
+  "name": "omegia",
+  "version": "2.0.0",
   "private": true,
-  "description": "Application Android OMEGIA",
+  "type": "module",
+  "description": "OMEGIA : réseau social et messagerie (React + Supabase + Capacitor)",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "build:android": "node scripts/build-android.mjs"
   },
   "dependencies": {
     "@capacitor/android": "7.4.3",
+    "@capacitor/app": "^7.0.0",
     "@capacitor/core": "7.4.3",
-    "@capgo/capacitor-native-biometric": "^7.0.0"
+    "@capgo/capacitor-native-biometric": "^7.1.13",
+    "@supabase/supabase-js": "^2.99.1",
+    "@tailwindcss/vite": "^4.2.1",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
     "@capacitor/cli": "7.4.3",
-    "sharp": "0.34.3"
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "sharp": "0.34.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
   }
 }
