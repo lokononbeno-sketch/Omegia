@@ -13,7 +13,7 @@ const readTabs = () => {
   try {
     const ids = JSON.parse(localStorage.getItem('om-bottom-tabs') || 'null');
     if (!Array.isArray(ids)) return DEFAULT_TABS;
-    const normalized = ids.map((id) => id === 'discover' || id === 'portals' ? 'core' : id);
+    const normalized = ids.map((id) => id === 'core' || id === 'feed' ? 'feed' : id === 'discover' || id === 'portals' ? 'core' : id);
     const selected = [...new Set(normalized)]
       .map((id) => DEFAULT_TABS.find((tab) => tab.id === id))
       .filter(Boolean);
