@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
+import AppErrorBoundary from './components/AppErrorBoundary'
 import supabase from './lib/supabase'
 import { getOrCreateConversation } from './lib/chat'
 import { usePresence } from './lib/presence'
@@ -121,7 +122,7 @@ function MainApp() {
     } catch (e) { /* la réponse n’a pas pu partir */ }
   }
 
-  if (loading) return <div className='min-h-screen flex items-center justify-center bg-slate-950'><OmegiaEye size='large' showModal={false} /></div>
+  if (loading || (user && !profile && !recovery)) return <div className='min-h-screen flex items-center justify-center bg-slate-950 text-slate-300'><div className='flex flex-col items-center gap-4'><OmegiaEye size='large' showModal={false} /><p className='text-sm'>Préparation de ton espace OMEGIA…</p></div></div>
   if (!user || recovery) return <AuthScreen />
   const onlineCount = friendIds.filter((id) => online.includes(id)).length
 
@@ -164,5 +165,5 @@ function MainApp() {
   )
 }
 export default function App() {
-  return <AuthProvider><ExperienceProvider><UpdateBanner /><MainApp /></ExperienceProvider></AuthProvider>
+  return <AppErrorBoundary><AuthProvider><ExperienceProvider><UpdateBanner /><MainApp /></ExperienceProvider></AuthProvider></AppErrorBoundary>
 }
