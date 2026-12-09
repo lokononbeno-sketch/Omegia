@@ -2,6 +2,8 @@ name: OMEGIA build
 on:
   push:
     branches: [main, migration/omegia-nebula]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
