@@ -2,7 +2,7 @@ import { Menu, Search, MessageSquare, Plus } from 'lucide-react';
 import OmegiaEye from './OmegiaEye';
 
 // Barre supérieure : menu à gauche ; création, recherche et messagerie à droite.
-export default function Navbar({ setActiveTab, onMenu }) {
+export default function Navbar({ setActiveTab, onMenu, onCreatePost }) {
   return (
     <header className='sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-purple-900/40 text-slate-100 shadow-xl' style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <div className='max-w-7xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2'>
