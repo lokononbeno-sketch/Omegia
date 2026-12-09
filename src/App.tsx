@@ -42,7 +42,8 @@ const DiscoverPage = lazy(() => import('./components/Social/OmegiaExtras').then(
 
 function MainApp() {
   const { user, profile, loading, recovery, refreshProfile } = useAuth() as any
-  const [tab, setTab] = useState('core')
+  const [tab, setTab] = useState('feed')
+  const [composerOpen, setComposerOpen] = useState(false)
   const [posts, setPosts] = useState<any[]>([])
   const [loadingPosts, setLoadingPosts] = useState(true)
   const [stories, setStories] = useState<any[]>([])
@@ -98,10 +99,11 @@ function MainApp() {
 
   const goTab = (t: string, extra?: string) => {
     // L'ancien fil social reste conservé en interne pour compatibilité, mais CORE est désormais l'accueil public.
-    const destination = t === 'feed' ? 'core' : t
+    const destination = t
     if (destination === 'profile') setViewProfile(null)
     if (destination === 'groups' && extra) setGroupsKind(extra)
     if (destination === 'settings') setSettingsPanel(extra || null)
+    if (extra === 'create-post') setComposerOpen(true)
     setDrawer(false)
     setTab(destination)
   }
@@ -125,10 +127,10 @@ function MainApp() {
 
   return (
     <div className='min-h-screen bg-slate-950 text-slate-100'>
-      <Navbar setActiveTab={goTab} onMenu={() => setDrawer(true)} />
+      <Navbar setActiveTab={goTab} onMenu={() => setDrawer(true)} onCreatePost={() => goTab('feed', 'create-post')} />
       <main className='max-w-7xl mx-auto px-2 sm:px-4 pt-4 pb-24'>
         {tab === 'core' && <CoreHome setActiveTab={goTab} />}
-        {tab === 'feed' && <Feed currentUser={profile} posts={posts} loading={loadingPosts} stories={stories} onChanged={fetchPosts} onCreateStory={() => setStoryModal(true)} onOpenStory={setStoryGroup} onOpenProfile={openProfile} />}
+        {tab === 'feed' && <Feed currentUser={profile} posts={posts} loading={loadingPosts} stories={stories} onChanged={fetchPosts} onCreateStory={() => setStoryModal(true)} onOpenStory={setStoryGroup} onOpenProfile={openProfile} openComposer={composerOpen} onComposerOpened={() => setComposerOpen(false)} />}
         {tab === 'chat' && <ChatApp currentUser={profile} openConversationId={chatConv} onOpened={() => setChatConv(null)} friendIds={friendIds} online={online} />}
         {tab === 'status' && <StatusPage currentUser={profile} onNavigate={goTab} />}
         {tab === 'groups' && <GroupsPages key={groupsKind} currentUser={profile} initialKind={groupsKind} />}
