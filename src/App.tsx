@@ -9,7 +9,6 @@ import Navbar from './components/Navbar'
 import BottomNav from './components/BottomNav'
 import AuthScreen from './components/AuthScreen'
 import OmegiaEye from './components/OmegiaEye'
-import UpdateBanner from './components/UpdateBanner'
 import Feed from './components/Feed/Feed'
 import ChatApp from './components/Messaging/ChatApp'
 import AutoReplyModal from './components/Messaging/AutoReplyModal'
@@ -165,5 +164,5 @@ function MainApp() {
   )
 }
 export default function App() {
-  return <AppErrorBoundary><AuthProvider><ExperienceProvider><UpdateBanner /><MainApp /></ExperienceProvider></AuthProvider></AppErrorBoundary>
+  return <AppErrorBoundary><AuthProvider><ExperienceProvider><MainApp /></ExperienceProvider></AuthProvider></AppErrorBoundary>
 }
