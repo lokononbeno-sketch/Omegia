@@ -4,16 +4,16 @@ import { avatarUrl } from '../lib/utils';
 
 // Navigation principale NEBULA : CORE, PULSE, PORTALS, ECHO et profil.
 const DEFAULT_TABS = [
-  { id: 'core', label: 'CORE', Icon: House },
+  { id: 'feed', label: 'Accueil', Icon: House },
   { id: 'status', label: 'PULSE', Icon: Radio },
-  { id: 'discover', label: 'PORTALS', Icon: Compass },
+  { id: 'core', label: 'Boussole · Innovations', Icon: Compass },
   { id: 'chat', label: 'ECHO', Icon: MessageSquare },
 ];
 const readTabs = () => {
   try {
     const ids = JSON.parse(localStorage.getItem('om-bottom-tabs') || 'null');
     if (!Array.isArray(ids)) return DEFAULT_TABS;
-    const normalized = ids.map((id) => id === 'feed' ? 'core' : id);
+    const normalized = ids.map((id) => id === 'discover' || id === 'portals' ? 'core' : id);
     const selected = [...new Set(normalized)]
       .map((id) => DEFAULT_TABS.find((tab) => tab.id === id))
       .filter(Boolean);
@@ -51,7 +51,7 @@ export default function BottomNav({ activeTab, setActiveTab, badge = 0, profile 
           <button key={id} type='button' onClick={() => setActiveTab(id)} className={cls(activeTab === id)} aria-label={label} title={label}>
             {bar(activeTab === id)}
             <span className='relative'>
-              <Icon className={`w-5 h-5 ${id === 'status' ? 'text-emerald-400' : id === 'discover' ? 'text-cyan-400' : ''}`} />
+              <Icon className={`w-5 h-5 ${id === 'status' ? 'text-emerald-400' : id === 'core' ? 'text-cyan-400' : ''}`} />
               {id === 'chat' && badge > 0 && <span className='absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center'>{badge}</span>}
             </span>
           </button>
