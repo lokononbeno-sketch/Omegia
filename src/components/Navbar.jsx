@@ -13,6 +13,7 @@ export default function Navbar({ setActiveTab, onMenu }) {
           <button type='button' onClick={() => setActiveTab('feed')} className='font-extrabold text-xl sm:text-2xl tracking-wider bg-gradient-to-r from-purple-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent'>
             OMEGIA
           </button>
+          <OmegiaEye size='medium' />
         </div>
         <div className='flex items-center gap-1'>
           <button type='button' onClick={onCreatePost} className='p-2 rounded-full border border-slate-700 bg-slate-900 text-slate-100 hover:border-purple-400' aria-label='Créer' title='Créer une publication'><Plus className='w-6 h-6' /></button>
