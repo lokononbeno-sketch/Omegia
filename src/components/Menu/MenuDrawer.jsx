@@ -31,9 +31,9 @@ export default function MenuDrawer({ open, onClose, profile, pending = 0, online
 
           <div className='rounded-2xl border border-purple-500/30 bg-gradient-to-br from-[#1B1230] to-[#0C172A] p-3'>
             <div className='px-2 pb-2 text-[10px] tracking-[0.22em] font-bold text-purple-200'>UNIVERS OMEGIA</div>
-            <MenuRow icon={Compass} label='CORE · Accueil de l’univers' color='text-purple-300' onClick={() => go('core')} />
-            <MenuRow icon={Orbit} label='ORBIT · Constellation relationnelle' color='text-violet-300' onClick={() => go('core')} />
-            <MenuRow icon={MessageSquare} label='ECHO · Messagerie augmentée' color='text-cyan-300' onClick={() => go('chat')} right={pending > 0 ? <span className='rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold'>{pending}</span> : null} />
+            <MenuRow icon={Compass} label='Fil d’actualités' color='text-purple-300' onClick={() => go('feed')} />
+            <MenuRow icon={Orbit} label='PORTALS Hub · Les 11 innovations' color='text-violet-300' onClick={() => go('core')} />
+            <MenuRow icon={MessageSquare} label='Discussions WhatsApp' color='text-cyan-300' onClick={() => go('chat')} right={pending > 0 ? <span className='rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold'>{pending}</span> : null} />
             <MenuRow icon={Radio} label='PULSE · Présence et états' color='text-emerald-300' onClick={() => go('status')} />
             <MenuRow icon={Globe} label='PORTALS · Découvertes' color='text-cyan-300' onClick={() => go('discover')} />
           </div>
