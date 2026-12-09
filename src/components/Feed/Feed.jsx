@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus, Crown, Rss, Sparkles } from 'lucide-react';
 import PostCard from './PostCard';
 import CreatePostModal from './CreatePostModal';
@@ -8,10 +8,11 @@ import NewsList from '../News/NewsList';
 import { useNews } from '../../lib/news';
 import { avatarUrl } from '../../lib/utils';
 
-export default function Feed({ currentUser, posts, loading, stories, onChanged, onCreateStory, onOpenStory, onOpenProfile }) {
+export default function Feed({ currentUser, posts, loading, stories, onChanged, onCreateStory, onOpenStory, onOpenProfile, openComposer = false, onComposerOpened }) {
   const [filter, setFilter] = useState('all'); // all | news | team | media
   const [open, setOpen] = useState(false);
   const { news, loading: newsLoading } = useNews();
+  useEffect(() => { if (openComposer) { setOpen(true); onComposerOpened?.(); } }, [openComposer, onComposerOpened]);
 
   const filtered = posts.filter((p) => {
     if (filter === 'team') return p.author?.is_admin;
