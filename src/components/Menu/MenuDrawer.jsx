@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { Compass, MessageSquare, Orbit, Settings, LifeBuoy, LogOut, Crown, X, Smartphone, Download, Sparkles, Users, Gamepad2, ShoppingBag, User, ChevronDown, ChevronUp, ShieldCheck, Globe, Radio } from 'lucide-react';
-import { Capacitor } from '@capacitor/core';
 import { useAuth } from '../../contexts/AuthContext';
 import { avatarUrl } from '../../lib/utils';
-import { APK_URL, checkForUpdate } from '../../lib/update';
 import InstallApkModal from '../InstallApkModal';
 
 function MenuRow({ icon: Icon, label, onClick, color = 'text-slate-300', right }) {
@@ -12,13 +10,10 @@ function MenuRow({ icon: Icon, label, onClick, color = 'text-slate-300', right }
 
 export default function MenuDrawer({ open, onClose, profile, pending = 0, onlineCount = 0, onNavigate, onAssistant }) {
   const { signOut } = useAuth();
-  const native = Capacitor.isNativePlatform();
   const [extras, setExtras] = useState(false);
   const [settings, setSettings] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
-  const [upd, setUpd] = useState('idle');
   const go = (tab, extra) => { onClose(); onNavigate(tab, extra); };
-  const verify = async () => { setUpd('checking'); const update = await checkForUpdate(); setUpd(update ? 'available' : 'latest'); };
   return <>
     {open && <div className='fixed inset-0 z-[55] flex animate-fade-in'>
       <aside className='w-[86%] max-w-sm h-full bg-[#090817] border-r border-purple-500/30 flex flex-col text-slate-100' style={{ paddingTop: 'env(safe-area-inset-top)' }}>
@@ -65,7 +60,7 @@ export default function MenuDrawer({ open, onClose, profile, pending = 0, online
             </>}
           </div>
           <div className='rounded-2xl border border-slate-800 bg-slate-900/70 p-2'>
-            {native ? <><MenuRow icon={Download} label={upd === 'checking' ? 'Vérification…' : upd === 'latest' ? 'Application à jour' : 'Rechercher une mise à jour'} color='text-emerald-300' onClick={verify} />{upd === 'available' && <a href={APK_URL} className='block mx-2 my-2 py-3 rounded-xl text-sm font-bold text-center text-white bg-gradient-to-r from-purple-600 to-cyan-600'>Télécharger la mise à jour</a>}</> : <MenuRow icon={Smartphone} label='Installer OMEGIA sur téléphone' color='text-emerald-300' onClick={() => { onClose(); setInstallOpen(true); }} />}
+            <MenuRow icon={Smartphone} label='Installer OMEGIA sur téléphone' color='text-emerald-300' onClick={() => { onClose(); setInstallOpen(true); }} />
             <MenuRow icon={LifeBuoy} label='Aide' onClick={() => go('support')} />
           </div>
         </div>
