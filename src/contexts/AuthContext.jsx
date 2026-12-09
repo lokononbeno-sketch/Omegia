@@ -18,30 +18,72 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [recovery, setRecovery] = useState(false);
 
+  // Le profil ne doit jamais empêcher l'application de sortir de son écran de démarrage.
   const loadProfile = useCallback(async (uid) => {
     if (!uid) {
       setProfile(null);
-      return;
+      return null;
     }
-    const { data } = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle();
-    const p = data || { id: uid };
-    setProfile({ ...p, full_name: fullName(p), banner_url: p.cover_url || null });
+
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', uid)
+        .maybeSingle();
+
+      if (error) throw error;
+      const p = data || { id: uid };
+      const next = { ...p, full_name: fullName(p), banner_url: p.cover_url || null };
+      setProfile(next);
+      return next;
+    } catch (error) {
+      console.error('[OMEGIA] Échec du chargement du profil :', error);
+      // Garder une identité minimale permet à l'interface de s'afficher
+      // même si la table profiles est temporairement indisponible.
+      const fallback = { id: uid, full_name: 'Membre OMEGIA', banner_url: null };
+      setProfile(fallback);
+      return fallback;
+    }
   }, []);
 
   useEffect(() => {
     let alive = true;
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!alive) return;
-      setUser(data.session?.user ?? null);
-      await loadProfile(data.session?.user?.id);
-      if (alive) setLoading(false);
-    });
+
+    const initialize = async () => {
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        if (!alive) return;
+
+        const sessionUser = data.session?.user ?? null;
+        setUser(sessionUser);
+        await loadProfile(sessionUser?.id);
+      } catch (error) {
+        console.error('[OMEGIA] Initialisation de session impossible :', error);
+        if (alive) {
+          setUser(null);
+          setProfile(null);
+        }
+      } finally {
+        if (alive) setLoading(false);
+      }
+    };
+
+    initialize();
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null);
+      if (!alive) return;
+      const sessionUser = session?.user ?? null;
+      setUser(sessionUser);
       if (event === 'PASSWORD_RECOVERY') setRecovery(true);
-      // Pas d'appel Supabase directement dans ce rappel (risque de blocage) : on le reporte.
-      setTimeout(() => loadProfile(session?.user?.id), 0);
+
+      // Éviter une requête Supabase imbriquée dans le rappel d'authentification.
+      setTimeout(() => {
+        if (alive) loadProfile(sessionUser?.id);
+      }, 0);
     });
+
     return () => {
       alive = false;
       subscription.unsubscribe();
@@ -49,8 +91,10 @@ export function AuthProvider({ children }) {
   }, [loadProfile]);
 
   const signOut = async () => {
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
     setProfile(null);
+    setUser(null);
   };
 
   return (
